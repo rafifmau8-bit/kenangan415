@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Kenangan 415</title>
+    <meta name="theme-color" content="#2a0d2d" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: "Poppins", Arial, sans-serif;
+        background: radial-gradient(circle at top, #5a235d 0%, #330d38 28%, #170d22 100%);
+        color: #fff7fb;
+      }
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        overflow: hidden;
+      }
+      body::before, body::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.25;
+        pointer-events: none;
+      }
+      body::before {
+        background: rgba(255, 163, 211, 0.9);
+        top: -120px;
+        left: -80px;
+      }
+      body::after {
+        background: rgba(190, 162, 255, 0.75);
+        right: -90px;
+        bottom: -100px;
+      }
+      .login-box {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 430px);
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,214,238,0.18);
+        border-radius: 28px;
+        box-shadow: 0 26px 48px rgba(17, 8, 21, 0.45);
+        padding: 32px 24px;
+        backdrop-filter: blur(10px);
+        transform: translateY(20px);
+        animation: slideUp 0.8s ease forwards;
+      }
+      @keyframes slideUp {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: #ffd8ec;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 10px;
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+      }
+      .subtext {
+        margin: 0 0 22px;
+        text-align: center;
+        color: #f6dff3;
+        line-height: 1.7;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      label {
+        display: grid;
+        gap: 8px;
+        color: #fff2fa;
+        font-weight: 600;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      input {
+        width: 100%;
+        border: 1px solid rgba(255,214,238,0.18);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.04);
+        padding: 14px 48px 14px 16px;
+        color: #fff;
+        font: inherit;
+        outline: none;
+      }
+      input:focus {
+        border-color: rgba(255,182,217,0.7);
+        box-shadow: 0 0 0 3px rgba(255,182,217,0.15);
+      }
+      .toggle-password {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #ffd8ec;
+        font-size: 0.8rem;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button[type="submit"] {
+        margin-top: 6px;
+        border: none;
+        border-radius: 999px;
+        padding: 14px 18px;
+        background: linear-gradient(135deg, #ffb8d9 0%, #d9c5ff 100%);
+        color: #31122f;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 16px 26px rgba(255, 157, 205, 0.25);
+      }
+      button[type="submit"]:hover {
+        transform: translateY(-1px);
+      }
+      .message {
+        min-height: 22px;
+        margin-top: 6px;
+        text-align: center;
+        color: #ffd8ec;
+        font-size: 0.92rem;
+      }
+      .helper {
+        margin-top: 18px;
+        font-size: 0.8rem;
+        text-align: center;
+        color: rgba(255,255,255,0.75);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <p class="eyebrow">Kenangan 415</p>
+      <h1>Masuk</h1>
+      <p class="subtext">Silakan masuk untuk membuka halaman kenangan terindah.</p>
+
+      <form id="loginForm">
+        <label>
+          Email
+          <input id="email" type="email" placeholder="contoh@email.com" required />
+        </label>
+
+        <label>
+          Password
+          <div class="input-wrap">
+            <input id="password" type="password" placeholder="Masukkan password" required />
+            <button type="button" class="toggle-password" id="togglePassword" aria-label="Lihat password">Lihat</button>
+          </div>
+        </label>
+
+        <button type="submit">Masuk</button>
+        <div id="loginMessage" class="message" aria-live="polite"></div>
+      </form>
+
+      <div class="helper">Email: kenangan415@gmail.com<br />Password: 415kenangan</div>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>
